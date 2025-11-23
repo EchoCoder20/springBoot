@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+<div class="container">
+    <h2>Course List</h2>
+    <p th:if="${#lists.isEmpty(courses)}">No Course Added Yet!</p>
+    <table th:if="${!#lists.isEmpty(courses)}">
+        <thead>
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course:${courses}">
+            <td th:text="${course.courseId}"></td>
+            <td th:text="${course.courseName}"></td>
+            <td class="action-buttons">
+                <a class="btn update" th:href="@{/update/{id}(id=${course.courseId})}">Update</a>
+                <a th:href="@{/delete/{id}(id=${course.courseId})}" class="btn delete">Delete Course</a>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+    <a th:href="@{/home}" class="back-btn">Add New Course</a>
+
+
+</div>
+
+
+</body>
+</html>
